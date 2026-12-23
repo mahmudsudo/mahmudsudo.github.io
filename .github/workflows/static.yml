@@ -45,6 +45,16 @@ jobs:
           if bad:
               print("\n".join(bad)); sys.exit(1)
           PY
+      - name: Install resume renderer
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Generate current resume PDF
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm run resume
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
