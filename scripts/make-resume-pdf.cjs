@@ -38,7 +38,7 @@ const server = http.createServer((req, res) => {
 
 (async () => {
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
-  const url = `http://127.0.0.1:${server.address().port}/`;
+  const url = `http://127.0.0.1:${server.address().port}/resume.html`;
   const browser = await chromium.launch();
   try {
     const page = await (await browser.newContext({ colorScheme: "light" })).newPage();
